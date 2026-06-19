@@ -68,7 +68,8 @@ export default function RegistrationForm() {
       setIsSubmitting(true)
       
       try {
-        const response = await fetch('http://localhost:5000/api/enquiry', {
+        const apiUrl = import.meta.env.VITE_API_URL || 'https://kidrove-workshop-assignment-4ct8.onrender.com'
+        const response = await fetch(`${apiUrl}/api/enquiry`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
